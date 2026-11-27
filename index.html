@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>손권식 — 스마트물류 · 제조 IT 총괄 PM &amp; 아키텍트</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --text: #1f2328;
+      --text-muted: #656d76;
+      --border: #d0d7de;
+      --border-muted: #eaeef2;
+      --link: #0969da;
+      --code-bg: rgba(175, 184, 193, 0.2);
+      --quote-border: #d0d7de;
+    }
+
+    html.dark {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --border: #30363d;
+      --border-muted: #21262d;
+      --link: #58a6ff;
+      --code-bg: rgba(110, 118, 129, 0.35);
+      --quote-border: #30363d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--text);
+      background-color: var(--bg);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border-muted);
+      font-size: 13px;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .toc a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--link);
+      text-decoration: underline;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--link);
+    }
+
+    /* Markdown Typography */
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 38px 0 14px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border-muted);
+      scroll-margin-top: 20px;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 22px 0 8px;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    blockquote {
+      margin: 16px 0 22px;
+      padding: 4px 16px;
+      color: var(--text-muted);
+      border-left: 3.5px solid var(--quote-border);
+    }
+
+    blockquote p {
+      margin: 6px 0;
+    }
+
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 5px;
+    }
+
+    li > ul {
+      margin-top: 5px;
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      background-color: var(--code-bg);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .meta-line {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 14px 0 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg-subtle);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background-color: color-mix(in srgb, var(--bg-subtle) 45%, transparent);
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border-muted);
+      margin: 32px 0;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-muted);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media print {
+      .topbar, .toast, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      body { font-size: 12pt; background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar no-print">
+      <nav class="toc" aria-label="목차">
+        <a href="#core">핵심 역량</a>
+        <a href="#ai-wms">AI 기반 WMS</a>
+        <a href="#career">경력 사항</a>
+        <a href="#projects">주요 성과</a>
+        <a href="#skills">기술 스택</a>
+        <a href="#contact">연락처</a>
+      </nav>
+      <div class="actions">
+        <button id="theme-toggle" type="button" class="btn">다크 모드</button>
+        <button id="print-btn" type="button" class="btn">인쇄 / PDF</button>
+      </div>
+    </div>
+
+    <main>
+      <h1>손권식 (Gweonsik Son)</h1>
+      <p class="meta-line">
+        스마트물류 · 제조 IT 총괄 PM &amp; 엔터프라이즈 아키텍트 · 총 경력 28년 (1996.08 ~ 2026.09) ·
+        <a href="mailto:gweonsik@gmail.com">gweonsik@gmail.com</a>
+      </p>
+
+      <blockquote>
+        <p>
+          항만 컨테이너 터미널(TOS)·수출입 종합물류(OMS/TMS/WMS/EDI) 현장 운영부터
+          <strong>AMR·Stocker 물류 자동화</strong>, <strong>스마트팩토리(MES/SAP)</strong>,
+          <strong>Spring Boot MSA · Docker CI/CD</strong>, 그리고 현재 진행 중인 <strong>AI 기반 차세대 WMS 개발</strong>까지
+          기획·설계·개발·인프라·거버넌스(ITO/CISO)를 아우르는 실행형 아키텍트입니다.
+        </p>
+      </blockquote>
+
+      <h2 id="core">1. 핵심 역량 (Core Experiences)</h2>
+      <ul>
+        <li><strong>아키텍처 &amp; 프로세스 통합</strong>: 신규 아키텍처 설계/구축 및 물류·제조 프로세스 통합/설계, 개선 및 개발 역량</li>
+        <li><strong>Java / MSA 백엔드</strong>: Java Framework 개발 역량 (<code>Spring MVC</code>, <code>Spring Boot MSA</code>, <code>Spring Cloud Gateway</code>, <code>Eureka</code>)</li>
+        <li><strong>물류 코어 시스템</strong>: 물류 오더(OMS), 운송(TMS), 보관(WMS), 대외 EDI 설계·개발 및 운영 역량</li>
+        <li><strong>물류 자동화 컨설팅</strong>: AMR, Stocker, 자동창고설비(WCS) 기반 사내물류 자동화 컨설팅</li>
+        <li><strong>프로젝트 및 계약 관리</strong>: 대형 SI 프로젝트 관리(일정/자원/실적/리스크 관리) 및 계약 관리</li>
+        <li><strong>엔터프라이즈 인프라</strong>: UNIX · Linux 기반 IT 인프라 설계/구축 및 운영 (Oracle, IBM DB2, PostgreSQL)</li>
+        <li><strong>DevOps &amp; 가상화</strong>: Docker 기반 가상화 서비스 구축 (<code>GitLab</code>, <code>Jenkins</code>, <code>CI/CD</code>)</li>
+        <li><strong>IT 전략 · 거버넌스</strong>: 그룹 IT 전략 수립 및 운영기획, 예산편성·집행·변화관리, CISO 및 ITGC 내부통제</li>
+      </ul>
+
+      <h2 id="ai-wms">2. 현재 진행 중인 AI 기반 차세대 WMS 개발 (2026.11 ~ 진행 중)</h2>
+      <p>
+        28년 물류 도메인 노하우에 <strong>LLM Wiki · Spec-Driven AI 협업 개발 방식</strong>을 결합하여
+        설계부터 DB·API·PC/PDA 풀스택 구현까지 일관되게 전개하는 차세대 WMS 프로젝트를 진행하고 있습니다.
+      </p>
+      <ul>
+        <li><strong>LLM Wiki 기반 도메인 구조화</strong>: 입고·출고·재고 업무 정의서(Markdown)를 3-Layer 지식 베이스(<code>raw</code> → <code>wiki</code> → 스키마 규칙)로 정제하고, 다각도 아키텍처 리뷰로 엣지 케이스를 사전 검증</li>
+        <li><strong>단일 통합 규칙 엔진 &amp; 상태 머신</strong>: <code>mst_work_rule</code> · <code>mst_storage_rule</code> 기반 4단계 적치 추천 폴백, 4대 혼적 검증, 입고 3단계 옵션 상태 머신 설계</li>
+        <li><strong>PC/PDA 단일 API &amp; 출력 어댑터 분리</strong>: PC 웹과 현장 PDA(PWA)가 동일 API를 공유하고, 라벨 출력은 Web(Jasper PDF)과 현장 Electron(ZPL 직접 인쇄) 어댑터로 분리</li>
+        <li><strong>최신 기술 스택 및 AI/SaaS 확장</strong>: <code>Java 25(LTS)</code> · <code>Spring Boot 4.x</code> · <code>MyBatis 4.x</code> · <code>PostgreSQL 18</code> · <code>Vue 3.5</code>, AWS 기반 멀티테넌트 WMS SaaS 아키텍처 및 <code>sLLM(Python RAG · Ollama)</code> 현장 지식 연동</li>
+      </ul>
+
+      <h2 id="career">3. 경력 사항 (Work Experience)</h2>
+
+      <h3>프리랜서 / 상무 (2026.01 ~ 2026.09, 9개월)</h3>
+      <p class="meta-line">노루오토코팅 통합 차세대 WMS/WCS 설계 및 구현</p>
+      <ul>
+        <li>제조 SAP ERP와 실시간 연계한 화성·천안 통합 WMS 설계 및 구현</li>
+        <li>자동화 창고 WCS 연계 및 생산 원자재 조달·투입 프로세스 설계</li>
+        <li>GitLab 형상관리 및 CI/CD 자동화, Docker 기반 가상화 환경 구축</li>
+        <li>PostgreSQL 데이터베이스 설치·배포 및 트랜잭션 최적화</li>
+      </ul>
+
+      <h3>이앤에스글로벌 (세방그룹) · IT사업부 상무 / 사업부문장 (2013.08 ~ 2025.12, 13년 8개월)</h3>
+      <p class="meta-line">ITO 및 S/W 개발 판매 · 중견기업 (매출 약 130억 원, 직원 수 60명)</p>
+      <ul>
+        <li><strong>그룹 ITO 수행, 솔루션 개발 및 운영 (2020 ~)</strong>: 그룹 IT 전략·비전 수립, 운영 효율화 및 비용 관리, 아키텍처 표준화, IT 거버넌스 및 규제 준수 대응(CISO)</li>
+        <li><strong>제조운영시스템(MES) 도입 및 운영 (2022 ~ 2024)</strong>: SAP &amp; Smart Factory 구축 Sponsor, 세방리튬배터리 Smart Factory MES(미라콤) 도입 및 SAP 연동, 자재/제품 물류 고도화를 위한 AMR·Stocker·WCS 연동 개발</li>
+        <li><strong>SAP ERP 도입 및 운영 (2020 ~ 2021)</strong>: 세방리튬배터리 POP 자체 구축 및 SAP ERP 도입</li>
+        <li><strong>IT 인프라 기획·설계·구축 및 운영 (2017 ~ 2020)</strong>: 인프라 표준 수립, 서버·스토리지·네트워크·보안 운영, 모니터링·DB 접근제어·중앙/이중화 인증, IBM DB2·Oracle DBMS 구축·유지보수, 백업/복원, 정보보호정책, ITGC 내부통제 감사, S/W 라이선스·전산자원 구매</li>
+        <li><strong>미들마일 운송시스템(TMS) 구축 (2019)</strong>: 컨테이너 운송 TMS(<code>컨콜™</code>) 구축</li>
+      </ul>
+
+      <h3>세방㈜ · 정보기술팀 차장 / 파트장 (1996.08 ~ 2013.07, 16년 6개월)</h3>
+      <p class="meta-line">항만 하역, 운송, 보관 등 종합물류업체 (매출 8,300억 원, 직원 수 약 400명)</p>
+      <ul>
+        <li><strong>시스템 설계, 개발 및 운영</strong>: 컨테이너전용부두 항만 하역 시스템, 세방㈜ OMS 및 보세화물 EDI 관리 시스템, PI 기반 물류프로세스 최적화, DB 논리·물리 ERD 모델링, ERP Interface 및 관세청·국세청 EDI 설계·개발</li>
+        <li><strong>컨테이너부두(부산/광양) IT 인프라</strong>: 서버·Oracle DBMS 구축/유지보수, 네트워크 패킷·로그 분석(Wireshark), 네트워크 백본 구축 및 이중화</li>
+        <li><strong>항만 하역 및 보관(WMS) 시스템</strong>: 부산·광양 국제컨테이너터미널 운영시스템 개발/유지보수, Oracle DBMS DBA, 컨테이너·벌크화물 보세화물 EDI 개발</li>
+      </ul>
+
+      <h2 id="projects">4. 주요 프로젝트 및 성과 (Key Achievements)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%;">기간</th>
+              <th style="width: 34%;">프로젝트명</th>
+              <th style="width: 48%;">주요 내용 및 적용 기술</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>2026.11 ~</code></td>
+              <td><strong>AI 기반 차세대 통합 WMS 개발</strong></td>
+              <td>LLM Wiki·Spec 기반 AI 협업 개발, 통합 규칙 엔진, AWS SaaS, Java 25·Spring Boot 4·PostgreSQL 18·Vue 3.5</td>
+            </tr>
+            <tr>
+              <td><code>2026.01 ~ 2026.09</code></td>
+              <td><strong>노루오토코팅 통합 WMS/WCS 구축</strong></td>
+              <td>제조 SAP 연계 WMS 설계·구현, 자동화창고 WCS 연계, GitLab CI/CD, Docker, PostgreSQL</td>
+            </tr>
+            <tr>
+              <td><code>2024.06 ~ 2024.12</code></td>
+              <td><strong>세방리튬배터리 사내물류 자동화</strong></td>
+              <td>AMR · WMS · Stocker 기반 자재물류 자동화, Spring Cloud Gateway · Eureka MSA · Docker</td>
+            </tr>
+            <tr>
+              <td><code>2023.05 ~ 2024.01</code></td>
+              <td><strong>세방전지 자재물류 고도화</strong></td>
+              <td>연괴 납품 및 입출고 관리, 3D 기반 모니터링, Spring Boot REST · Vue.js(PrimeVUE)</td>
+            </tr>
+            <tr>
+              <td><code>2023.01 ~ 2023.12</code></td>
+              <td><strong>세방익스프레스 포워딩운영시스템</strong></td>
+              <td>양재IT 포워딩운영시스템 도입 총괄, 동시기 sLLM(Python RAG · Ollama) 사내 서비스 파일럿</td>
+            </tr>
+            <tr>
+              <td><code>2021.07 ~ 2022.10</code></td>
+              <td><strong>세방리튬배터리 2차전지 MES 구축</strong></td>
+              <td>모듈 3종 생산라인 Smart Factory MES(미라콤) 구축 및 SAP 연동, Jenkins·Nexus CI/CD</td>
+            </tr>
+            <tr>
+              <td><code>2019.12 ~ 2020.03</code></td>
+              <td><strong>부산항만출입통제 시스템 구축</strong></td>
+              <td>트럭운전자 무하차 신분증 등록시스템 구축</td>
+            </tr>
+            <tr>
+              <td><code>2019</code></td>
+              <td><strong>컨테이너 운송 TMS (컨콜™)</strong></td>
+              <td>미들마일 컨테이너 운송 배차·정산 플랫폼 구축</td>
+            </tr>
+            <tr>
+              <td><code>2019.04 ~ 2019.11</code></td>
+              <td><strong>세방리튬배터리 SAP ERP &amp; POP</strong></td>
+              <td>SAP ERP 도입 및 제조 현장 POP 시스템 자체 구축</td>
+            </tr>
+            <tr>
+              <td><code>2018.02 ~ 2018.08</code></td>
+              <td><strong>인천내항통합운영시스템 구축</strong></td>
+              <td>인천내항 하역 및 통합 관리시스템 구축</td>
+            </tr>
+            <tr>
+              <td><code>2015.12 ~ 2017.03</code></td>
+              <td><strong>세방㈜ 차세대운영시스템 &amp; SAP</strong></td>
+              <td>Spring MVC·Security·AOP·MyBatis·JPA, JSF(Primefaces), Jasper Report, SAP 도입</td>
+            </tr>
+            <tr>
+              <td><code>2015.10 ~ 2015.11</code></td>
+              <td><strong>시공교육 교재 렌탈 물류시스템</strong></td>
+              <td>교재 렌탈 출고·회수·재고 물류시스템 구축</td>
+            </tr>
+            <tr>
+              <td><code>2006.08 ~ 2013.04</code></td>
+              <td><strong>세방/한진 광양컨테이너터미널 통합</strong></td>
+              <td>터미널 통합 운영, Visual C# .NET, DB2 Stored Procedure, 네트워크 이중화</td>
+            </tr>
+            <tr>
+              <td><code>2008.02 ~ 2008.12</code></td>
+              <td><strong>WEB Based 세방물류시스템 전환</strong></td>
+              <td>C/S → Java/JSP 웹 전환, XML Schema 기반 데이터 교환</td>
+            </tr>
+            <tr>
+              <td><code>1999.05 ~ 2006.07</code></td>
+              <td><strong>세방 부산·광양 컨테이너터미널 운영</strong></td>
+              <td>SUN Solaris, Oracle DBA·Pro*C, UN/EDIFACT 기반 대외 EDI 구축 및 운영</td>
+            </tr>
+            <tr>
+              <td><code>1996.08 ~ 1999.03</code></td>
+              <td><strong>세방종합물류시스템(GTLS) OMS</strong></td>
+              <td>AS/400 SYNON 기반 OMS 개발 및 세관·UN/EDIFACT EDI 개발</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="skills">5. 기술 스택 · 학력 · 자격</h2>
+      <ul>
+        <li><strong>Backend &amp; AI</strong>: <code>Java</code> (Spring Boot, Spring MVC, Spring Cloud Gateway, Eureka, MyBatis, JPA), <code>C#</code>, <code>C</code>, <code>VB</code>, <code>sLLM (Python RAG, Ollama)</code></li>
+        <li><strong>Frontend &amp; IoT</strong>: <code>Vue.js</code> (PrimeVUE), <code>JSF</code> (Primefaces), <code>JSP</code>, 3D 모니터링, Jasper Report, Apache POI, Arduino(ESP32) · UART</li>
+        <li><strong>Database &amp; EDI</strong>: <code>PostgreSQL</code>, <code>Oracle</code> (DBA/Pro*C/SP), <code>IBM DB2</code>, <code>MySQL</code>, <code>UN/EDIFACT</code>, <code>XML Schema</code></li>
+        <li><strong>Infra &amp; DevOps</strong>: <code>Docker</code>, <code>GitLab CI/CD</code>, <code>Jenkins</code>, <code>Nginx</code>, <code>UNIX (Solaris)</code>, <code>Linux</code>, <code>AS/400 SYNON</code></li>
+        <li><strong>학력</strong>: 동아대학교 천연섬유학과 학사 졸업 (1988.03 ~ 1996.08)</li>
+        <li><strong>자격 &amp; 교육</strong>: <strong>물류관리사</strong> · ISP 방법론 / 컨설턴트 조사분석 / XML-Based Web Applications (삼성멀티캠퍼스) · Delphi 고급과정</li>
+        <li><strong>어학</strong>: 영어 (기초 회화 가능 / 비즈니스 독해 가능 / 비즈니스 작문 가능)</li>
+      </ul>
+
+      <h2 id="contact">6. 연락처 (Contact)</h2>
+      <ul>
+        <li><strong>Email</strong>: <a href="mailto:gweonsik@gmail.com">gweonsik@gmail.com</a> <button id="copy-email-btn" type="button" class="btn no-print" style="margin-left: 6px;">복사</button></li>
+        <li><strong>GitHub</strong>: <code>sonkwonsik</code></li>
+      </ul>
+    </main>
+
+    <footer>
+      © 2026 손권식 (Gweonsik Son) · Smart Logistics &amp; Manufacturing IT Portfolio
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">gweonsik@gmail.com 복사되었습니다.</div>
+
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function copyEmail() {
+      const email = 'gweonsik@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => showToast(email + ' 복사되었습니다.')).catch(() => fallbackCopy(email));
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(text + ' 복사되었습니다.');
+      } catch (e) {
+        showToast('복사에 실패했습니다.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      const btn = document.getElementById('theme-toggle');
+      btn.textContent = dark ? '라이트 모드' : '다크 모드';
+      try {
+        localStorage.setItem('gs_md_theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let isDark = false;
+      try {
+        isDark = localStorage.getItem('gs_md_theme') === 'dark';
+      } catch (e) {}
+      applyTheme(isDark);
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+      document.getElementById('print-btn').addEventListener('click', () => window.print());
+      document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
+    });
+  </script>
+</body>
+</html>
